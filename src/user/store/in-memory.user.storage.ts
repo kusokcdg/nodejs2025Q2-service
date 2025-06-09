@@ -8,16 +8,7 @@ import { UpdatePasswordDto } from '../dto/update-user-password.dto';
 
 @Injectable()
 export class InMemoryUserStore implements UserStore {
-  private users: UserEntity[] = [
-    {
-      login: 'string',
-      password: 'string-pass',
-      id: '56264c7c-fb15-42c9-86d1-390dfc433062',
-      version: 0,
-      createdAt: 1748886586371,
-      updatedAt: 0,
-    },
-  ];
+  private users: UserEntity[] = [];
 
   findAll(): UserEntity[] {
     return this.users;
