@@ -7,4 +7,5 @@ export interface TrackStore {
   create: (track: TrackEntity) => TrackEntity;
   update: (id: string, updateTrack: UpdateTrackDto) => UpdateTrackDto;
   remove: (id: string) => void;
+  removeArtist: (idArtist: string) => void;
 }
