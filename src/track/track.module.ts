@@ -3,6 +3,7 @@ import { TrackService } from './track.service';
 import { TrackController } from './track.controller';
 import { InMemoryTrackStore } from './store/in-memory.track.storage';
 import { TrackArtistDeletedListener } from './listeners/track-artist-deleted.listener';
+import { TrackAlbumDeletedListener } from './listeners/track-album-deleted.listener';
 
 @Module({
   controllers: [TrackController],
@@ -13,6 +14,7 @@ import { TrackArtistDeletedListener } from './listeners/track-artist-deleted.lis
       useClass: InMemoryTrackStore,
     },
     TrackArtistDeletedListener,
+    TrackAlbumDeletedListener,
   ],
 })
 export class TrackModule {}

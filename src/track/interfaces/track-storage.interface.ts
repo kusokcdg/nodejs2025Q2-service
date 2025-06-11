@@ -8,4 +8,5 @@ export interface TrackStore {
   update: (id: string, updateTrack: UpdateTrackDto) => UpdateTrackDto;
   remove: (id: string) => void;
   removeArtist: (idArtist: string) => void;
+  removeAlbum: (idAlbum: string) => void;
 }

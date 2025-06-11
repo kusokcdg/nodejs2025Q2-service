@@ -4,6 +4,7 @@ import { EventEmitterModule } from '@nestjs/event-emitter';
 import { UserModule } from './user/user.module';
 import { TrackModule } from './track/track.module';
 import { ArtistModule } from './artist/artist.module';
+import { AlbumModule } from './album/album.module';
 
 @Module({
   imports: [
@@ -11,6 +12,7 @@ import { ArtistModule } from './artist/artist.module';
     UserModule,
     TrackModule,
     ArtistModule,
+    AlbumModule,
   ],
 })
 export class AppModule {}

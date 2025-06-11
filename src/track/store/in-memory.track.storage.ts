@@ -54,4 +54,13 @@ export class InMemoryTrackStore implements TrackStore {
     });
     this.tracks = updatedTracks;
   }
+
+  removeAlbum(idAlbum: string): void {
+    const updatedTracks = this.tracks.map((track) => {
+      if (track.albumId !== idAlbum) return track;
+      track.albumId = null;
+      return track;
+    });
+    this.tracks = updatedTracks;
+  }
 }
