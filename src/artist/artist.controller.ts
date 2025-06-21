@@ -15,6 +15,7 @@ import { CreateArtistDto } from './dto/create-artist.dto';
 import { UpdateArtistDto } from './dto/update-artist.dto';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { ArtistDeletedEvent } from './events/artist-deleted.event';
+import { ARTIST_DELETE } from './events/name.event';
 
 @Controller('artist')
 export class ArtistController {
@@ -62,7 +63,7 @@ export class ArtistController {
       throw new NotFoundException(`Artist with id ${id} doesnt exist`);
     }
     const newEvent = new ArtistDeletedEvent({ id: foundArtist.id });
-    this.eventEmitter.emit('artist.deleted', newEvent);
+    this.eventEmitter.emit(ARTIST_DELETE, newEvent);
     return this.artistService.remove(id);
   }
 }

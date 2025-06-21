@@ -16,5 +16,6 @@ import { TrackAlbumDeletedListener } from './listeners/track-album-deleted.liste
     TrackArtistDeletedListener,
     TrackAlbumDeletedListener,
   ],
+  exports: ['TrackStore'],
 })
 export class TrackModule {}

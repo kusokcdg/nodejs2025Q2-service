@@ -12,5 +12,6 @@ import { InMemorytArtistStore } from './store/in-memory.artist.storage';
       useClass: InMemorytArtistStore,
     },
   ],
+  exports: ['ArtistStore'],
 })
 export class ArtistModule {}

@@ -12,7 +12,7 @@ export class InMemorytArtistStore implements ArtistStore {
     {
       name: 'string',
       grammy: false,
-      id: '0c135f5b-c50d-4e56-9466-36c57a828111',
+      id: '0c135f5b-c50d-4e56-9466-36c57a828222',
     },
   ];
 

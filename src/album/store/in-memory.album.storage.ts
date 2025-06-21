@@ -7,14 +7,7 @@ import { UpdateAlbumDto } from '../dto/update-album.dto';
 
 @Injectable()
 export class InMemoryAlbumStore implements AlbumStore {
-  private albums: AlbumEntity[] = [
-    {
-      name: 'string',
-      artistId: '0c135f5b-c50d-4e56-9466-36c57a828222',
-      year: 1488,
-      id: '0c135f5b-c50d-4e56-9466-36c57a828111',
-    },
-  ];
+  private albums: AlbumEntity[] = [];
 
   create(album: CreateAlbumDto): AlbumEntity {
     const newAlbum: AlbumEntity = new AlbumEntity({
@@ -22,7 +15,6 @@ export class InMemoryAlbumStore implements AlbumStore {
       id: randomUUID(),
     });
     this.albums.push(newAlbum);
-    console.log(this.albums);
     return newAlbum;
   }
 

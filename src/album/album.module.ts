@@ -14,5 +14,6 @@ import { AlbumArtistDeletedListener } from './listeners/album-artist-deleted.lis
     },
     AlbumArtistDeletedListener,
   ],
+  exports: ['AlbumStore'],
 })
 export class AlbumModule {}
