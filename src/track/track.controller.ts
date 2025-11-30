@@ -13,9 +13,7 @@ import {
 import { TrackService } from './track.service';
 import { CreateTrackDto } from './dto/create-track.dto';
 import { UpdateTrackDto } from './dto/update-track.dto';
-import { TrackDeletedEvent } from './events/track-deleted.event';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { TRACK_DELETE } from './events/name.event';
 
 @Controller('track')
 export class TrackController {
@@ -62,8 +60,6 @@ export class TrackController {
     if (!foundTrack) {
       throw new NotFoundException(`Track with id ${id} doesnt exist`);
     }
-    const newEvent = new TrackDeletedEvent({ id: foundTrack.id });
-    this.eventEmitter.emit(TRACK_DELETE, newEvent);
     return this.trackService.remove(id);
   }
 }
