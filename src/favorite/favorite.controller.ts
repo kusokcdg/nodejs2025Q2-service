@@ -16,13 +16,13 @@ export class FavoriteController {
   constructor(private readonly favoriteService: FavoriteService) {}
 
   @Get()
-  findAll() {
+  async findAll() {
     return this.favoriteService.findAll();
   }
 
   @Post('track/:id')
-  addTrack(@Param('id', ParseUUIDPipe) id: string) {
-    const addedTrack = this.favoriteService.addTrack(id);
+  async addTrack(@Param('id', ParseUUIDPipe) id: string) {
+    const addedTrack = await this.favoriteService.addTrack(id);
     if (!addedTrack) {
       throw new UnprocessableEntityException(
         `Track with id ${id} doesnt exist`,
@@ -33,8 +33,8 @@ export class FavoriteController {
 
   @Delete('track/:id')
   @HttpCode(204)
-  removeTrack(@Param('id', ParseUUIDPipe) id: string) {
-    const deleteTrack = this.favoriteService.removeTrack(id);
+  async removeTrack(@Param('id', ParseUUIDPipe) id: string) {
+    const deleteTrack = await this.favoriteService.removeTrack(id);
     if (!deleteTrack) {
       throw new NotFoundException(`Artist with id ${id} doesnt exist`);
     }
@@ -42,8 +42,8 @@ export class FavoriteController {
   }
 
   @Post('album/:id')
-  addAlbum(@Param('id', ParseUUIDPipe) id: string) {
-    const addedAlbum = this.favoriteService.addAlbum(id);
+  async addAlbum(@Param('id', ParseUUIDPipe) id: string) {
+    const addedAlbum = await this.favoriteService.addAlbum(id);
     if (!addedAlbum) {
       throw new UnprocessableEntityException(
         `Album with id ${id} doesnt exist`,
@@ -54,8 +54,8 @@ export class FavoriteController {
 
   @Delete('album/:id')
   @HttpCode(204)
-  removeAlbum(@Param('id', ParseUUIDPipe) id: string) {
-    const deleteAlbum = this.favoriteService.removeAlbum(id);
+  async removeAlbum(@Param('id', ParseUUIDPipe) id: string) {
+    const deleteAlbum = await this.favoriteService.removeAlbum(id);
     if (!deleteAlbum) {
       throw new NotFoundException(`Album with id ${id} doesnt exist`);
     }
@@ -63,8 +63,8 @@ export class FavoriteController {
   }
 
   @Post('artist/:id')
-  addArtist(@Param('id', ParseUUIDPipe) id: string) {
-    const addedArtist = this.favoriteService.addArtist(id);
+  async addArtist(@Param('id', ParseUUIDPipe) id: string) {
+    const addedArtist = await this.favoriteService.addArtist(id);
     if (!addedArtist) {
       throw new UnprocessableEntityException(
         `Artist with id ${id} doesnt exist`,
@@ -75,8 +75,8 @@ export class FavoriteController {
 
   @Delete('artist/:id')
   @HttpCode(204)
-  removeArtist(@Param('id', ParseUUIDPipe) id: string) {
-    const deleteArtist = this.favoriteService.removeArtist(id);
+  async removeArtist(@Param('id', ParseUUIDPipe) id: string) {
+    const deleteArtist = await this.favoriteService.removeArtist(id);
     if (!deleteArtist) {
       throw new NotFoundException(`Artist with id ${id} doesnt exist`);
     }

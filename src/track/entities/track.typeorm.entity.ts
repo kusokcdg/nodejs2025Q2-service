@@ -1,5 +1,6 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, ManyToMany, PrimaryGeneratedColumn } from 'typeorm';
 import { TrackEntity } from './track.entity';
+import { Favorite } from 'src/favorite/entities/favorite.typeorm.entity';
 
 @Entity()
 export class Track implements TrackEntity {
@@ -17,4 +18,7 @@ export class Track implements TrackEntity {
 
   @Column({ nullable: true })
   albumId: string | null;
+
+  @ManyToMany(() => Favorite, (favorite) => favorite.tracks)
+  favorites: Favorite[];
 }
