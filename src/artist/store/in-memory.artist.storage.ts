@@ -1,13 +1,14 @@
 import { randomUUID } from 'node:crypto';
 
 import { Injectable } from '@nestjs/common';
-import { ArtistStore } from '../interfaces/artist-storage.interface';
+// import { ArtistStore } from '../interfaces/artist-storage.interface';
 import { ArtistEntity } from '../entities/artist.entity';
 import { UpdateArtistDto } from '../dto/update-artist.dto';
 import { CreateArtistDto } from '../dto/create-artist.dto';
 
 @Injectable()
-export class InMemorytArtistStore implements ArtistStore {
+// export class InMemorytArtistStore implements ArtistStore {
+export class InMemorytArtistStore {
   private artists: ArtistEntity[] = [
     {
       name: 'string',
