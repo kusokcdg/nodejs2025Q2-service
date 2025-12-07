@@ -42,12 +42,7 @@ export class TypeOrmAlbumStore implements AlbumStore {
     await this.storage.delete({ id });
   }
 
-  // removeArtist(idArtist: string): void {
-  //   const updatedAlbums = this.albums.map((track) => {
-  //     if (track.artistId !== idArtist) return track;
-  //     track.artistId = null;
-  //     return track;
-  //   });
-  //   this.albums = updatedAlbums;
-  // }
+  async removeArtist(idArtist: string): Promise<void> {
+    await this.storage.update({ artistId: idArtist }, { artistId: null });
+  }
 }

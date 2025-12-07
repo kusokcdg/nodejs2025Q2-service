@@ -13,15 +13,15 @@ import {
 import { AlbumService } from './album.service';
 import { CreateAlbumDto } from './dto/create-album.dto';
 import { UpdateAlbumDto } from './dto/update-album.dto';
-// import { EventEmitter2 } from '@nestjs/event-emitter';
-// import { AlbumDeletedEvent } from './events/album-deleted.event';
-// import { ALBUM_DELETE } from './events/name.event';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { AlbumDeletedEvent } from './events/album-deleted.event';
+import { ALBUM_DELETE } from './events/name.event';
 
 @Controller('album')
 export class AlbumController {
   constructor(
     private readonly albumService: AlbumService,
-    // private eventEmitter: EventEmitter2,
+    private eventEmitter: EventEmitter2,
   ) {}
 
   @Post()
@@ -62,8 +62,8 @@ export class AlbumController {
     if (!foundAlbum) {
       throw new NotFoundException(`Album with id ${id} doesnt exist`);
     }
-    // const newEvent = new AlbumDeletedEvent({ id: foundAlbum.id });
-    // this.eventEmitter.emit(ALBUM_DELETE, newEvent);
+    const newEvent = new AlbumDeletedEvent({ id: foundAlbum.id });
+    this.eventEmitter.emit(ALBUM_DELETE, newEvent);
     return this.albumService.remove(id);
   }
 }

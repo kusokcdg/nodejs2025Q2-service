@@ -7,5 +7,5 @@ export interface AlbumStore {
   create: (track: AlbumEntity) => Promise<AlbumEntity>;
   update: (id: string, updateTrack: UpdateAlbumDto) => Promise<UpdateAlbumDto>;
   remove: (id: string) => Promise<void>;
-  // removeArtist: (idArtist: string) => Promise<void>;
+  removeArtist: (idArtist: string) => Promise<void>;
 }

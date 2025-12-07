@@ -42,21 +42,11 @@ export class TypeOrmTrackStore implements TrackStore {
     await this.storage.delete({ id });
   }
 
-  // removeArtist(idArtist: string): void {
-  //   const updatedTracks = this.tracks.map((track) => {
-  //     if (track.artistId !== idArtist) return track;
-  //     track.artistId = null;
-  //     return track;
-  //   });
-  //   this.tracks = updatedTracks;
-  // }
+  async removeArtist(idArtist: string): Promise<void> {
+    await this.storage.update({ artistId: idArtist }, { artistId: null });
+  }
 
-  // removeAlbum(idAlbum: string): void {
-  //   const updatedTracks = this.tracks.map((track) => {
-  //     if (track.albumId !== idAlbum) return track;
-  //     track.albumId = null;
-  //     return track;
-  //   });
-  //   this.tracks = updatedTracks;
-  // }
+  async removeAlbum(idAlbum: string): Promise<void> {
+    await this.storage.update({ albumId: idAlbum }, { albumId: null });
+  }
 }

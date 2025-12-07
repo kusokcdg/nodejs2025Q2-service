@@ -7,6 +7,6 @@ export interface TrackStore {
   create: (track: TrackEntity) => Promise<TrackEntity>;
   update: (id: string, updateTrack: UpdateTrackDto) => Promise<UpdateTrackDto>;
   remove: (id: string) => Promise<void>;
-  // removeArtist: (idArtist: string) => void;
-  // removeAlbum: (idAlbum: string) => void;
+  removeArtist: (idArtist: string) => Promise<void>;
+  removeAlbum: (idAlbum: string) => Promise<void>;
 }
