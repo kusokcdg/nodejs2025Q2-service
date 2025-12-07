@@ -2,11 +2,11 @@ import { UpdateTrackDto } from '../dto/update-track.dto';
 import { TrackEntity } from '../entities/track.entity';
 
 export interface TrackStore {
-  findAll: () => TrackEntity[];
-  findOne: (id: string) => TrackEntity;
-  create: (track: TrackEntity) => TrackEntity;
-  update: (id: string, updateTrack: UpdateTrackDto) => UpdateTrackDto;
-  remove: (id: string) => void;
-  removeArtist: (idArtist: string) => void;
-  removeAlbum: (idAlbum: string) => void;
+  findAll: () => Promise<TrackEntity[]>;
+  findOne: (id: string) => Promise<TrackEntity | null>;
+  create: (track: TrackEntity) => Promise<TrackEntity>;
+  update: (id: string, updateTrack: UpdateTrackDto) => Promise<UpdateTrackDto>;
+  remove: (id: string) => Promise<void>;
+  // removeArtist: (idArtist: string) => void;
+  // removeAlbum: (idAlbum: string) => void;
 }

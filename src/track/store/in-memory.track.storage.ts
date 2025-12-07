@@ -1,13 +1,14 @@
 import { randomUUID } from 'node:crypto';
 
 import { Injectable } from '@nestjs/common';
-import { TrackStore } from '../interfaces/track-storage.interface';
+// import { TrackStore } from '../interfaces/track-storage.interface';
 import { TrackEntity } from '../entities/track.entity';
 import { UpdateTrackDto } from '../dto/update-track.dto';
 import { CreateTrackDto } from '../dto/create-track.dto';
 
 @Injectable()
-export class InMemoryTrackStore implements TrackStore {
+// export class InMemoryTrackStore implements TrackStore {
+export class InMemoryTrackStore {
   private tracks: TrackEntity[] = [];
 
   create(track: CreateTrackDto): TrackEntity {

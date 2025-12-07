@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { EventEmitterModule } from '@nestjs/event-emitter';
 
 import { UserModule } from './user/user.module';
-// import { TrackModule } from './track/track.module';
+import { TrackModule } from './track/track.module';
 import { ArtistModule } from './artist/artist.module';
 import { AlbumModule } from './album/album.module';
 // import { FavoriteModule } from './favorite/favorite.module';
@@ -11,6 +11,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from './user/entities/user.typeorm.entity';
 import { Artist } from './artist/entities/artist.typeorm.entity';
 import { Album } from './album/entities/album.typeorm.entity';
+import { Track } from './track/entities/track.typeorm.entity';
 
 @Module({
   imports: [
@@ -21,14 +22,14 @@ import { Album } from './album/entities/album.typeorm.entity';
       username: 'postgres',
       password: 'admin',
       database: 'home_library_service',
-      entities: [User, Artist, Album],
+      entities: [User, Artist, Album, Track],
       synchronize: true,
       retryAttempts: 3,
     }),
     ConfigModule.forRoot({ isGlobal: true }),
     EventEmitterModule.forRoot(),
     UserModule,
-    // TrackModule,
+    TrackModule,
     ArtistModule,
     AlbumModule,
     // FavoriteModule,
