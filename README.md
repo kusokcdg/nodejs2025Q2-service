@@ -1,6 +1,6 @@
 # Home Library Service: Part 1
 
-NestJs REST application for managing *Users*, *Artists*, *Albums*, *Tracks* and selecting them in *Favorites* domain. In-memory database used for store data. There is OpenAPI by `http://localhost:${port}/doc` where `port` is value from `.env` file or default 4000.
+NestJs REST application for managing *Users*, *Artists*, *Albums*, *Tracks* and selecting them in *Favorites* domain. Postgres used for store data. There is OpenAPI by `http://localhost:${port}/doc` where `port` is value from `.env` file or default 4000.
 
 ## Features
 
@@ -223,6 +223,13 @@ interface Favorites {
     ```
 
 ## Running application
+Before start application, should run container with database.
+### Containerization
+
+There is docker-compose file for running Postgres in container. 
+```bash
+docker-compose up -d
+```
 
 ### Development Mode
 
