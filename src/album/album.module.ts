@@ -1,18 +1,21 @@
 import { Module } from '@nestjs/common';
 import { AlbumService } from './album.service';
 import { AlbumController } from './album.controller';
-import { InMemoryAlbumStore } from './store/in-memory.album.storage';
-import { AlbumArtistDeletedListener } from './listeners/album-artist-deleted.listener';
+// import { AlbumArtistDeletedListener } from './listeners/album-artist-deleted.listener';
+import { TypeOrmAlbumStore } from './store/typeorm.album.storage';
+import { Album } from './entities/album.typeorm.entity';
+import { TypeOrmModule } from '@nestjs/typeorm';
 
 @Module({
+  imports: [TypeOrmModule.forFeature([Album])],
   controllers: [AlbumController],
   providers: [
     AlbumService,
     {
       provide: 'AlbumStore',
-      useClass: InMemoryAlbumStore,
+      useClass: TypeOrmAlbumStore,
     },
-    AlbumArtistDeletedListener,
+    // AlbumArtistDeletedListener,
   ],
   exports: ['AlbumStore'],
 })

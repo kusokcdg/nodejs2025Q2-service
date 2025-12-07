@@ -2,10 +2,10 @@ import { UpdateAlbumDto } from '../dto/update-album.dto';
 import { AlbumEntity } from '../entities/album.entity';
 
 export interface AlbumStore {
-  findAll: () => AlbumEntity[];
-  findOne: (id: string) => AlbumEntity;
-  create: (track: AlbumEntity) => AlbumEntity;
-  update: (id: string, updateTrack: UpdateAlbumDto) => UpdateAlbumDto;
-  remove: (id: string) => void;
-  removeArtist: (idArtist: string) => void;
+  findAll: () => Promise<AlbumEntity[]>;
+  findOne: (id: string) => Promise<AlbumEntity | null>;
+  create: (track: AlbumEntity) => Promise<AlbumEntity>;
+  update: (id: string, updateTrack: UpdateAlbumDto) => Promise<UpdateAlbumDto>;
+  remove: (id: string) => Promise<void>;
+  // removeArtist: (idArtist: string) => Promise<void>;
 }

@@ -1,12 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import { AlbumStore } from '../interfaces/album-storage.interface';
+// import { AlbumStore } from '../interfaces/album-storage.interface';
 import { AlbumEntity } from '../entities/album.entity';
 import { CreateAlbumDto } from '../dto/create-album.dto';
 import { randomUUID } from 'crypto';
 import { UpdateAlbumDto } from '../dto/update-album.dto';
 
 @Injectable()
-export class InMemoryAlbumStore implements AlbumStore {
+// export class InMemoryAlbumStore implements AlbumStore {
+export class InMemoryAlbumStore {
   private albums: AlbumEntity[] = [];
 
   create(album: CreateAlbumDto): AlbumEntity {
