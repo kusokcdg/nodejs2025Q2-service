@@ -1,13 +1,14 @@
 import { randomUUID } from 'node:crypto';
 
-import { UserStore } from '../interfaces/user-storage.interface';
+// import { UserStore } from '../interfaces/user-storage.interface';
 import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from '../dto/create-user.dto';
 import { UserEntity } from '../entities/user.entity';
 import { UpdatePasswordDto } from '../dto/update-user-password.dto';
 
 @Injectable()
-export class InMemoryUserStore implements UserStore {
+// export class InMemoryUserStore implements UserStore {
+export class InMemoryUserStore {
   private users: UserEntity[] = [];
 
   findAll(): UserEntity[] {

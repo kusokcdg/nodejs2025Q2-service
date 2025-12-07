@@ -23,18 +23,18 @@ export class UserController {
 
   @UseInterceptors(ClassSerializerInterceptor)
   @Post()
-  create(@Body() createUserDto: CreateUserDto) {
+  async create(@Body() createUserDto: CreateUserDto) {
     return this.userService.create(createUserDto);
   }
 
   @Get()
-  findAll() {
+  async findAll() {
     return this.userService.findAll();
   }
 
   @Get(':id')
-  findOne(@Param('id', ParseUUIDPipe) id: string) {
-    const foundUser = this.userService.findOne(id);
+  async findOne(@Param('id', ParseUUIDPipe) id: string) {
+    const foundUser = await this.userService.findOne(id);
     if (!foundUser) {
       throw new NotFoundException(`User with id ${id} doesnt exist.`);
     }
@@ -43,17 +43,22 @@ export class UserController {
 
   @UseInterceptors(ClassSerializerInterceptor)
   @Put(':id')
-  updatePassword(
+  async updatePassword(
     @Param('id', ParseUUIDPipe) id: string,
     @Body() UpdatePasswordDto: UpdatePasswordDto,
   ) {
-    if (!this.userService.findOne(id)) {
+    if (!(await this.userService.findOne(id))) {
       throw new NotFoundException(`User with id ${id} doesnt exist.`);
     }
-    if (!this.userService.comparePassword(id, UpdatePasswordDto.oldPassword)) {
+    if (
+      !(await this.userService.comparePassword(
+        id,
+        UpdatePasswordDto.oldPassword,
+      ))
+    ) {
       throw new ForbiddenException('Old password is incorrect');
     }
-    const updatedPassword = this.userService.updatePassword(
+    const updatedPassword = await this.userService.updatePassword(
       id,
       UpdatePasswordDto,
     );
@@ -62,8 +67,8 @@ export class UserController {
 
   @Delete(':id')
   @HttpCode(204)
-  remove(@Param('id', ParseUUIDPipe) id: string) {
-    const foundUser = this.userService.findOne(id);
+  async remove(@Param('id', ParseUUIDPipe) id: string) {
+    const foundUser = await this.userService.findOne(id);
     if (!foundUser) {
       throw new NotFoundException(`User with id ${id} doesnt exist.`);
     }
