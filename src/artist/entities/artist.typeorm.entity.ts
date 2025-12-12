@@ -13,6 +13,8 @@ export class Artist implements ArtistEntity {
   @Column()
   grammy: boolean;
 
-  @ManyToMany(() => Favorite, (favorite) => favorite.artists)
+  @ManyToMany(() => Favorite, (favorite) => favorite.artists, {
+    onDelete: 'CASCADE',
+  })
   favorites: Favorite[];
 }

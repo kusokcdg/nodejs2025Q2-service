@@ -19,6 +19,8 @@ export class Track implements TrackEntity {
   @Column({ nullable: true })
   albumId: string | null;
 
-  @ManyToMany(() => Favorite, (favorite) => favorite.tracks)
+  @ManyToMany(() => Favorite, (favorite) => favorite.tracks, {
+    onDelete: 'CASCADE',
+  })
   favorites: Favorite[];
 }

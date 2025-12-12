@@ -16,6 +16,8 @@ export class Album implements AlbumEntity {
   @Column({ nullable: true })
   artistId: string | null;
 
-  @ManyToMany(() => Favorite, (favorite) => favorite.albums)
+  @ManyToMany(() => Favorite, (favorite) => favorite.albums, {
+    onDelete: 'CASCADE',
+  })
   favorites: Favorite[];
 }
