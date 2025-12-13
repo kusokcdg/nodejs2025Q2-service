@@ -1,18 +1,32 @@
 services:
   database:
     image: postgres:16.11-alpine
-    environment:
-      POSTGRES_PASSWORD: admin
-      POSTGRES_DB: home_library_service
-      PG_LOG_STMT: "all"
-      PG_LOG_MIN_DURATION_STATEMENT: 250
-      POSTGRES_INITDB_ARGS: "-c logging_collector=on -c log_directory=logs -c log_destination=csvlog"
+    env_file: .env
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-admin}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
     volumes:
       - data:/var/lib/postgresql/data
     networks:
       - network_HLS
     ports:
       - "5432:5432"
+
+  nest-app:
+    image: ssaasshhaa/nestjs-service
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      IN_DOCKER: true
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - network_HLS
+    ports:
+      - 4000:4000
 
 volumes:
   data:
