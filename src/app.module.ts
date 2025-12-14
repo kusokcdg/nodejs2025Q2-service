@@ -13,6 +13,8 @@ import { Artist } from './artist/entities/artist.typeorm.entity';
 import { Album } from './album/entities/album.typeorm.entity';
 import { Track } from './track/entities/track.typeorm.entity';
 import { Favorite } from './favorite/entities/favorite.typeorm.entity';
+import * as dotenv from 'dotenv';
+dotenv.config();
 
 @Module({
   imports: [
