@@ -1,5 +1,4 @@
 import { Injectable, LoggerService, Scope } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
 import {
   existsSync,
   mkdirSync,
@@ -17,8 +16,9 @@ export class CustomLogger implements LoggerService {
   private readonly maxSizeBytes: number;
   private readonly levelLog: number;
 
-  constructor(private readonly config: ConfigService) {
-    const rawTarget = this.config.get<string>('LOG_TYPE_OUTPUT') ?? 'console';
+  constructor() {
+    const get = (key: string, def?: string) => process.env[key] ?? def;
+    const rawTarget = get('LOG_TYPE_OUTPUT', 'console');
     this.target = rawTarget === 'file' ? 'file' : 'console';
 
     if (this.target === 'file') {
@@ -29,11 +29,8 @@ export class CustomLogger implements LoggerService {
       }
     }
 
-    this.maxSizeBytes = parseInt(
-      this.config.get<string>('LOG_SIZE_BYTE') ?? '1000',
-    );
-
-    this.levelLog = parseInt(this.config.get<string>('LOG_LEVEL') ?? '2');
+    this.maxSizeBytes = parseInt(get('LOG_SIZE_BYTE', '1000000')!, 10);
+    this.levelLog = parseInt(get('LOG_LEVEL', '2')!, 10);
   }
 
   private mapToNumericLevel(level: Level): number {
